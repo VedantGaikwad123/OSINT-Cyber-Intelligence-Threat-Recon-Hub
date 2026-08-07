@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSINT Cyber Intelligence & Threat Recon Hub v2.5</title>
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <!-- HEADER NAV -->
+  <header>
+    <div class="brand">
+      <i class="fa-solid fa-shield-halved brand-icon"></i>
+      <div>
+        <div class="brand-title">CYBER RECON HUD <span style="font-size:0.8rem; color:var(--accent-cyan);">v2.5</span></div>
+      </div>
+      <span class="brand-tag">CASE #02: CHICKEN-ROAD2.APP</span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('dashboard', event)"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+      <button class="tab-btn" onclick="switchTab('recon', event)"><i class="fa-solid fa-satellite-dish"></i> Target Recon</button>
+      <button class="tab-btn" onclick="switchTab('network', event)"><i class="fa-solid fa-diagram-project"></i> Threat Graph</button>
+      <button class="tab-btn" onclick="switchTab('simulator', event)"><i class="fa-solid fa-gamepad"></i> Game & Math Lab</button>
+      <button class="tab-btn" onclick="switchTab('terminal', event)"><i class="fa-solid fa-terminal"></i> Cyber CLI</button>
+      <button class="tab-btn" onclick="switchTab('repository', event)"><i class="fa-solid fa-folder-open"></i> SOP & Reports</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" onclick="toggleAudio()" id="audioBtn" title="Toggle Synthesizer Sound"><i class="fa-solid fa-volume-high"></i></button>
+      <button class="icon-btn" onclick="toggleTheme()" title="Switch Theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="cyber-btn cyber-btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="toggleAiDrawer()"><i class="fa-solid fa-robot"></i> AI Recon</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main>
+    
+    <!-- TAB 1: DASHBOARD -->
+    <div id="dashboard" class="tab-content active">
+      <div class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <div class="metric-info">
+            <div class="label">Target Domain</div>
+            <div class="value" style="font-size: 1.1rem; color: var(--accent-cyan);" id="dashTargetDomain">chicken-road2.app</div>
+            <span class="badge badge-amber">Affiliate Redirect</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fa-solid fa-shield-virus"></i></div>
+          <div class="metric-info">
+            <div class="label">Risk Index</div>
+            <div class="value" style="color: var(--accent-amber);" id="dashRiskIndex">68 / 100</div>
+            <span class="badge badge-amber">Medium-High Volatility</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fa-solid fa-lock-open"></i></div>
+          <div class="metric-info">
+            <div class="label">Qualys SSL Score</div>
+            <div class="value" style="color: var(--accent-amber);" id="dashSslScore">Grade B</div>
+            <span class="badge badge-red">TLS 1.0/1.1 Flagged</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <div class="metric-info">
+            <div class="label">Edge Infrastructure</div>
+            <div class="value" style="font-size: 1.1rem;" id="dashCdn">Cloudflare CDN</div>
+            <span class="badge badge-green" id="dashPrimaryIp">104.21.38.193</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-main-side">
+        <!-- Main Recon Summary -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fa-solid fa-microchip"></i> Active Investigation Dashboard</div>
+            <button class="cyber-btn" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;" onclick="runQuickScan()"><i class="fa-solid fa-bolt"></i> Execute Quick Audit</button>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Deep intelligence review of <strong id="summaryDomain">chicken-road2.app</strong>. The target site functions as an informational guide and casino marketing gateway for the InOut Games title "Chicken Road 2". Connection terminates at Cloudflare proxy layers, hiding origin host servers. SSL audit indicates legacy protocol fallback.
+          </p>
+
+          <div class="grid-2" style="margin-top: 1rem;">
+            <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+              <h4 style="font-family:'Rajdhani'; color:var(--accent-cyan); margin-bottom:0.5rem;"><i class="fa-solid fa-server"></i> Resolved DNS & Proxy Nodes</h4>
+              <ul style="list-style: none; font-family:'Share Tech Mono'; font-size:0.85rem; color:var(--text-main); display:flex; flex-direction:column; gap:0.4rem;" id="dnsList">
+                <li><i class="fa-solid fa-check" style="color:var(--accent-green);"></i> A Record 1: 104.21.38.193 (Cloudflare)</li>
+                <li><i class="fa-solid fa-check" style="color:var(--accent-green);"></i> A Record 2: 172.67.137.239 (Cloudflare)</li>
+                <li><i class="fa-solid fa-check" style="color:var(--accent-green);"></i> NS 1: autumn.ns.cloudflare.com</li>
+                <li><i class="fa-solid fa-check" style="color:var(--accent-green);"></i> NS 2: denver.ns.cloudflare.com</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+              <h4 style="font-family:'Rajdhani'; color:var(--accent-amber); margin-bottom:0.5rem;"><i class="fa-solid fa-triangle-exclamation"></i> Security Flags & Threat Vector</h4>
+              <ul style="list-style: none; font-family:'Share Tech Mono'; font-size:0.85rem; color:var(--text-main); display:flex; flex-direction:column; gap:0.4rem;">
+                <li><i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-amber);"></i> Legacy TLS 1.0 / 1.1 Enabled</li>
+                <li><i class="fa-solid fa-user-shield" style="color:var(--accent-cyan);"></i> WHOIS Registrant Privacy Protected</li>
+                <li><i class="fa-solid fa-link" style="color:var(--accent-red);"></i> Affiliate Funnel via /go/play</li>
+                <li><i class="fa-solid fa-masks-theater" style="color:var(--accent-red);"></i> Brand Confusion: chickenroad-2.app</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intelligence Feed Ticker -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fa-solid fa-rss"></i> Intel Ticker</div>
+          </div>
+          <div id="intelTicker" style="display:flex; flex-direction:column; gap:0.75rem; font-family:'Share Tech Mono'; font-size:0.85rem;">
+            <div style="padding:0.6rem; background:var(--bg-tertiary); border-left:3px solid var(--accent-cyan); border-radius:4px;">
+              <span style="color:var(--accent-cyan);">[15:19:00]</span> SSL Cert ECDSA 256 valid through Oct 2026.
+            </div>
+            <div style="padding:0.6rem; background:var(--bg-tertiary); border-left:3px solid var(--accent-amber); border-radius:4px;">
+              <span style="color:var(--accent-amber);">[15:18:42]</span> ScamAdviser Trust Index: 45/100 (Unverified Affiliate).
+            </div>
+            <div style="padding:0.6rem; background:var(--bg-tertiary); border-left:3px solid var(--accent-green); border-radius:4px;">
+              <span style="color:var(--accent-green);">[15:17:10]</span> Theoretical RTP formula matched: 98.00%.
+            </div>
+            <div style="padding:0.6rem; background:var(--bg-tertiary); border-left:3px solid var(--accent-purple); border-radius:4px;">
+              <span style="color:var(--accent-purple);">[15:15:02]</span> Stack Fingerprint: Next.js / Cloudinary / HSTS.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TARGET RECON SCANNER -->
+    <div id="recon" class="tab-content">
+      <div class="glass-panel" style="margin-bottom: 1.5rem;">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fa-solid fa-satellite"></i> Target OSINT Scanner & Technical Enumeration</div>
+        </div>
+        <div class="input-group">
+          <input type="text" id="targetInput" class="cyber-input" value="chicken-road2.app" placeholder="Enter target domain or IP (e.g., chicken-road2.app)">
+          <button class="cyber-btn" onclick="startDeepRecon()"><i class="fa-solid fa-magnifying-glass-chart"></i> Launch Deep Scan</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Technical Specs -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fa-solid fa-globe"></i> WHOIS & Infrastructure Profile</div>
+          </div>
+          <div class="cyber-table-wrapper">
+            <table class="cyber-table">
+              <tbody id="reconWhoisTable">
+                <tr><th>Domain Name</th><td style="font-family:'Share Tech Mono'; color:var(--accent-cyan);" id="reconDomain">chicken-road2.app</td></tr>
+                <tr><th>Registrar</th><td id="reconRegistrar">Key-Systems GmbH (Google Registry)</td></tr>
+                <tr><th>Domain Age</th><td id="reconAge">~15 Months (Registered early 2025)</td></tr>
+                <tr><th>WHOIS Privacy</th><td><span class="badge badge-green" id="reconPrivacy">ENABLED (Withheld for Privacy)</span></td></tr>
+                <tr><th>CDN & Proxy Layer</th><td id="reconCdn">Cloudflare Anycast Reverse Proxy</td></tr>
+                <tr><th>IP Addresses</th><td style="font-family:'Share Tech Mono';" id="reconIps">104.21.38.193 / 172.67.137.239</td></tr>
+                <tr><th>Name Servers</th><td style="font-family:'Share Tech Mono';" id="reconNs">autumn.ns.cloudflare.com<br>denver.ns.cloudflare.com</td></tr>
+                <tr><th>Web Framework</th><td id="reconFramework">Next.js / React Web App</td></tr>
+                <tr><th>Media Hosting</th><td id="reconMedia">Cloudinary CDN Assets</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SSL / Security Headers -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fa-solid fa-shield-cat"></i> SSL/TLS & HTTP Header Audit</div>
+          </div>
+          <div class="cyber-table-wrapper">
+            <table class="cyber-table">
+              <tbody id="reconSslTable">
+                <tr><th>Qualys SSL Grade</th><td><span class="badge badge-amber">Grade B</span> (Action Required)</td></tr>
+                <tr><th>Certificate Type</th><td>ECDSA 256-bit (GTS CA 1P5)</td></tr>
+                <tr><th>TLS Protocols</th><td>TLS 1.3, TLS 1.2, <span style="color:var(--accent-red); font-weight:bold;">TLS 1.1, TLS 1.0 (Legacy)</span></td></tr>
+                <tr><th>Strict Transport (HSTS)</th><td><span class="badge badge-green">Enabled (max-age=31536000)</span></td></tr>
+                <tr><th>Content Security Policy</th><td><span class="badge badge-amber">Partial Headers Detected</span></td></tr>
+                <tr><th>Affiliate Link Target</th><td style="font-family:'Share Tech Mono'; color:var(--accent-red);">/go/play -> 3rd Party Casino Referral</td></tr>
+                <tr><th>Typosquatting Risk</th><td style="font-family:'Share Tech Mono'; color:var(--accent-amber);">chickenroad-2.app (Flagged on Trustpilot)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: THREAT NETWORK GRAPH -->
+    <div id="network" class="tab-content">
+      <div class="glass-panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fa-solid fa-circle-nodes"></i> Interactive Threat & Infrastructure Force Graph</div>
+          <button class="cyber-btn cyber-btn-outline" style="padding:0.35rem 0.75rem; font-size:0.85rem;" onclick="resetGraph()"><i class="fa-solid fa-rotate-right"></i> Reset Physics</button>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+          Interactive node visualizer mapping connections between <strong id="graphTargetLabel">chicken-road2.app</strong>, edge proxies, certificates, affiliate funnels, and typosquatting threat domains. Drag or inspect relationships.
+        </p>
+        <canvas id="networkCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- TAB 4: GAME & MATH SIMULATOR -->
+    <div id="simulator" class="tab-content">
+      <div class="grid-2">
+        <!-- Interactive Game Navigator -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fa-solid fa-gamepad"></i> Chicken Road 2 Game Simulator</div>
+            <span class="badge badge-green" id="multiplierBadge">Multiplier: 1.00x</span>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div>
+              <label style="font-size:0.85rem; color:var(--text-muted);">Risk Difficulty:</label>
+              <select id="difficultySelect" class="cyber-input" style="padding:0.4rem; font-size:0.85rem;" onchange="initGame()">
+                <option value="easy">Easy (25 Lanes, 1 Trap)</option>
+                <option value="medium" selected>Medium (20 Lanes, 1 Trap)</option>
+                <option value="hard">Hard (15 Lanes, 1 Trap)</option>
+                <option value="hardcore">Hardcore (10 Lanes, 2 Traps)</option>
+              </select>
+            </div>
+            <button class="cyber-btn cyber-btn-red" style="padding:0.4rem 0.8rem; font-size:0.85rem;" onclick="cashoutGame()" id="cashoutBtn" disabled><i class="fa-solid fa-sack-dollar"></i> Cashout</button>
+          </div>
+
+          <div id="gameBoard" class="game-grid"></div>
+          <div id="gameStatus" style="margin-top:1rem; text-align:center; font-family:'Share Tech Mono'; color:var(--accent-cyan); font-size:0.95rem;">Select a tile in Step 1 to begin crossing.</div>
+        </div>
+
+        <!-- Monte Carlo & RTP Engine -->
+        <div class="glass-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i class="fa-solid fa-calculator"></i> 98% RTP Monte Carlo Engine</div>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:1rem;">
+            Formula: <code>Multiplier = (1 / WinProbability<sup>N</sup>) * 0.98</code>. Run automated Monte Carlo player simulations to test empirical RTP convergence over 1,000+ rounds.
+          </p>
+
+          <div class="input-group" style="margin-bottom:1rem;">
+            <input type="number" id="simRoundsInput" class="cyber-input" value="1000" min="100" max="10000" step="100">
+            <button class="cyber-btn" onclick="runMonteCarlo()"><i class="fa-solid fa-play"></i> Run Simulation</button>
+          </div>
+
+          <div style="background:var(--bg-tertiary); padding:1rem; border-radius:8px; border:1px solid var(--border-color); font-family:'Share Tech Mono'; font-size:0.9rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+              <span>Simulated Rounds:</span><span id="simCount">0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+              <span>Empirical RTP Yield:</span><span id="simRtp" style="color:var(--accent-green);">0.00%</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span>Theoretical Target:</span><span style="color:var(--accent-cyan);">98.00%</span>
+            </div>
+          </div>
+
+          <!-- Chart SVG Canvas -->
+          <div style="margin-top:1rem; height:180px; background:#04060a; border:1px solid var(--border-color); border-radius:8px; display:flex; align-items:center; justify-content:center;" id="chartContainer">
+            <svg id="simChart" width="100%" height="100%" viewBox="0 0 400 150" preserveAspectRatio="none">
+              <path id="chartPath" d="M 0 140 Q 200 100 400 30" fill="none" stroke="var(--accent-cyan)" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: CYBER CLI TERMINAL -->
+    <div id="terminal" class="tab-content">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <div style="font-family:'Share Tech Mono'; font-size:0.8rem; color:var(--text-muted);">OSINT_TERMINAL_SESSION_v2.5</div>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="terminal-line"><span class="terminal-prompt">CYBER_OSINT_KERNEL v2.5 Initialized...</span></div>
+          <div class="terminal-line">Type <span style="color:var(--accent-cyan);">help</span> to view available recon commands.</div>
+          <div class="terminal-line">------------------------------------------------------------</div>
+        </div>
+        <div style="padding:0.75rem 1rem; background:var(--bg-tertiary); border-top:1px solid var(--border-color);" class="terminal-input-line">
+          <span class="terminal-prompt">analyst@osint-hub:~$</span>
+          <input type="text" id="terminalInput" class="terminal-input" placeholder="Type a command (e.g., scan chicken-road2.app, whois, headers, crtsh, rtp, help)..." onkeydown="handleTerminalKey(event)">
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: SOP REPOSITORY -->
+    <div id="repository" class="tab-content">
+      <div class="glass-panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fa-solid fa-folder-open"></i> Intelligence Documentation Repository</div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="cyber-btn cyber-btn-outline" style="padding:0.35rem 0.75rem; font-size:0.85rem;" onclick="copyReport()"><i class="fa-solid fa-copy"></i> Copy Report</button>
+            <button class="cyber-btn" style="padding:0.35rem 0.75rem; font-size:0.85rem;" onclick="downloadReport()"><i class="fa-solid fa-download"></i> Download Report (.md)</button>
+          </div>
+        </div>
+
+        <div class="code-block" id="reportContent"># OSINT Target Reconnaissance Report
+Target Domain: chicken-road2.app
+Classification: TLP:CLEAR (Public Passive Intelligence)
+Date: 2026-08-07
+
+## 1. Executive Summary
+chicken-road2.app is an informational guide and affiliate portal for the online casino mini-game "Chicken Road 2" by InOut Games. It provides gameplay strategies, RTP mathematical analysis (98.00%), and funnels traffic to third-party betting operators via redirect paths `/go/play`.
+
+## 2. Infrastructure & Technical Footprint
+- Domain Registrar: Key-Systems GmbH (Google Registry)
+- Proxy Layer: Cloudflare Anycast Reverse Proxy
+- IP Addresses: 104.21.38.193, 172.67.137.239
+- SSL Certificate: ECDSA 256-bit (GTS CA 1P5)
+- Qualys SSL Rating: Grade B (Legacy TLS 1.0 & 1.1 enabled)
+- Web Stack: Next.js / React framework with Cloudinary CDN asset pipeline
+
+## 3. Passive OSINT Methodology Applied
+- **WHOIS Inspection**: Confirmed registrant details are protected via Privacy Withheld.
+- **DNS Records**: A, AAAA, and Cloudflare NS resolved. Missing restrictive DMARC policy.
+- **Subdomain Enumeration**: Certificate Transparency (crt.sh) logs identified SAN wildcards.
+- **Security Headers**: HSTS enabled; missing restrictive Content-Security-Policy (CSP) & X-Frame-Options.
+- **Typosquatting & Threat Vector**: Brand confusion identified with typosquatted mirror domain `chickenroad-2.app`.
+
+## 4. Key Findings & Recommendations
+1. **Disable Legacy TLS**: Configure origin and Cloudflare SSL settings to enforce minimum TLS 1.2.
+2. **Implement DMARC Policy**: Deploy `_dmarc.chicken-road2.app` TXT record with `p=reject`.
+3. **Add Strict CSP & X-Frame-Options**: Harden HTTP headers against XSS and clickjacking attacks.
+4. **Monitor Typosquatting Assets**: Flag referral links and brand mirrors on trust platforms.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FLOATING AI ASSISTANT DRAWER -->
+  <div class="ai-drawer" id="aiDrawer">
+    <div class="ai-header">
+      <div style="font-family:'Rajdhani'; font-weight:700; font-size:1rem; display:flex; align-items:center; gap:0.5rem;">
+        <i class="fa-solid fa-robot" style="color:var(--accent-cyan);"></i> Cyber AI Recon Assistant
+      </div>
+      <button class="icon-btn" style="width:28px; height:28px; font-size:0.8rem;" onclick="toggleAiDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ai-chat-body" id="aiChatBody">
+      <div class="ai-msg ai-msg-bot">
+        Hello Analyst! I am your Cyber AI Recon Assistant. Ask me about domain WHOIS, DNS records, SSL remediation, Certificate Transparency, or RTP game math!
+      </div>
+    </div>
+    <div style="padding:0.75rem; border-top:1px solid var(--border-color); display:flex; gap:0.4rem;">
+      <input type="text" id="aiInput" class="cyber-input" style="padding:0.4rem 0.75rem; font-size:0.85rem;" placeholder="Ask AI..." onkeydown="if(event.key==='Enter') sendAiMessage()">
+      <button class="cyber-btn" style="padding:0.4rem 0.75rem; font-size:0.85rem;" onclick="sendAiMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic Engine -->
+  <script src="app.js"></script>
+</body>
+</html>
