@@ -19,14 +19,14 @@ import ssl
 import sys
 import urllib.request
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timezone
 
 class OSINTReconEngine:
     def __init__(self, target_domain: str):
         self.target = target_domain.replace("http://", "").replace("https://", "").strip().split("/")[0]
         self.findings = {
             "target": self.target,
-            "scan_timestamp": datetime.utcnow().isoformat() + "Z",
+            "scan_timestamp": datetime.now(timezone.utc).isoformat(),
             "whois": {},
             "dns": {},
             "subdomains": [],
@@ -200,7 +200,7 @@ class OSINTReconEngine:
 """
         for header, present in f['ssl_headers'].items():
             if isinstance(present, bool):
-                status = "✅ Present" if present else "⚠️ Missing"
+                status = "[PRESENT]" if present else "[MISSING]"
                 report += f"- **{header}:** {status}\n"
 
         report += """
@@ -226,6 +226,12 @@ class OSINTReconEngine:
         self.calculate_risk_score()
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
+
     parser = argparse.ArgumentParser(description="OSINT Cyber Intelligence & Threat Recon Engine v2.5")
     parser.add_argument("--domain", "-d", default="chicken-road2.app", help="Target domain (e.g. chicken-road2.app)")
     parser.add_argument("--output", "-o", choices=["markdown", "json", "stdout"], default="stdout", help="Output format")
@@ -250,3 +256,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
